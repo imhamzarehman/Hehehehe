@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Arfa Ahmed</title>
+
+<style>
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background:linear-gradient(135deg,#ffe2ed,#f9c1d8,#fff0f5);
+  color:#873653;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.page {
+  display:none;
+  min-height:100vh;
+  padding:30px 18px;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.page.active {
+  display:flex;
+  animation:fade .7s ease;
+}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.card {
+  background:#ffffffd9;
+  border:1px solid white;
+  border-radius:28px;
+  padding:32px 22px;
+  width:100%;
+  max-width:480px;
+  box-shadow:0 12px 40px #bd668a30;
+}
+
+h1 {font-size:clamp(30px,8vw,46px);margin:15px 0}
+h2 {font-size:27px;margin-bottom:20px}
+p {font-size:17px;line-height:1.8;margin:14px 0}
+
+button {
+  background:#d94e86;
+  color:white;
+  border:0;
+  padding:14px 24px;
+  margin:8px;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover {transform:scale(1.06);background:#a92e63}
+
+.music {
+  position:fixed;
+  top:15px;
+  right:15px;
+  z-index:10;
+  background:#a92e63;
+  padding:11px 16px;
+}
+
+.cake {
+  width:145px;
+  height:90px;
+  background:#e88bae;
+  border-radius:15px 15px 8px 8px;
+  position:relative;
+  margin:55px auto 25px;
+  box-shadow:inset 0 -12px #c9698e;
+}
+
+.cake:before {
+  content:"";
+  position:absolute;
+  top:-15px;
+  left:0;
+  width:100%;
+  height:25px;
+  background:#fff0f5;
+  border-radius:50%;
+}
+
+.candle {
+  position:absolute;
+  width:8px;
+  height:38px;
+  background:#fff;
+  top:-48px;
+  left:68px;
+}
+
+.flame {
+  position:absolute;
+  width:13px;
+  height:18px;
+  background:#ffbd45;
+  border-radius:50% 50% 50% 0;
+  top:-19px;
+  left:-3px;
+  transform:rotate(-45deg);
+  animation:flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  to {transform:rotate(-35deg) scale(.8)}
+}
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  color:#e35e91;
+  font-size:23px;
+  animation:float 7s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float {
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.answer {
+  min-height:50px;
+  font-weight:bold;
+  margin:18px 0;
+  color:#b23870;
+}
+
+.question-number {
+  font-size:13px;
+  letter-spacing:3px;
+  margin-bottom:15px;
+  color:#b95a83;
+}
+
+.music-note {font-size:13px;margin-top:10px;opacity:.7}
+</style>
+</head>
+
+<body>
+
+<audio id="birthdayMusic" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+  Music: OFF
+</button>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+  <div class="card">
+    <p>A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+    <h1>Happy Birthday<br>Arfa Ahmed</h1>
+
+    <div class="cake">
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+
+    <p>Today is all about you, My Kaka.</p>
+    <p>Are you ready for something special?</p>
+    <button onclick="start()">Open Your Surprise</button>
+    <p class="music-note">Turn your volume up!</p>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+  <div class="card">
+    <h1>It's YOUR DAY!</h1>
+    <h2>ARFA AHMED</h2>
+    <p>
+      A very happy birthday to my favourite human.
+      Another year of being beautiful, crazy,
+      annoying and absolutely irreplaceable.
+    </p>
+    <p>My LOML. My Best Friend. My Kaka.</p>
+    <button onclick="showPage(3)">Read Your Letter</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+  <div class="card">
+    <h2>Dear Arfa Ahmed,</h2>
+
+    <p>
+      Some people make ordinary days feel special.
+      And you are one of those people.
+    </p>
+
+    <p>
+      I might not always have the perfect words
+      to explain how much you mean to me,
+      but I hope you never forget how special
+      you are.
+    </p>
+
+    <p>
+      Thank you for being you.
+      Never lose that beautiful personality
+      and that crazy little side of yours.
+    </p>
+
+    <p>
+      I wish you endless happiness,
+      success, laughter and everything
+      your heart desires.
+    </p>
+
+    <h2>With lots of love,<br>Hamza</h2>
+
+    <button onclick="showPage(4)">Now, let's test you!</button>
+  </div>
+</section>
+
+<!-- PAGE 4: QUESTIONS -->
+<section class="page" id="p4">
+  <div class="card">
+    <div class="question-number" id="number">QUESTION 1 OF 4</div>
+    <h2 id="question">How much do you love me?</h2>
+    <div id="options"></div>
+    <div class="answer" id="response"></div>
+    <button id="next" onclick="nextQuestion()" style="display:none">
+      Next Question
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+  <div class="card">
+    <h1>CONGRATULATIONS!</h1>
+    <h2>You passed the test!</h2>
+
+    <p>
+      Arfa, you have officially completed
+      Hamza's very important examination.
+    </p>
+
+    <p>
+      Your result: 100% adorable.
+      Lifetime membership granted.
+    </p>
+
+    <h2>One last thing...</h2>
+    <p>Are you ready for your final surprise?</p>
+
+    <button onclick="showPage(6)">Open Final Surprise</button>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6">
+  <div class="card">
+    <h1>For My Kaka</h1>
+    <h2>ARFA AHMED</h2>
+
+    <p>
+      No matter how many birthdays come and go,
+      I hope you always have reasons to smile.
+    </p>
+
+    <p>
+      Stay happy, stay crazy,
+      and keep being the amazing person you are.
+    </p>
+
+    <h1>LOML</h1>
+
+    <h2>Happy Birthday Again!</h2>
+
+    <p>Forever your favourite person,</p>
+    <h2>HAMZA</h2>
+
+    <button onclick="showPage(1)">Replay Surprise</button>
+  </div>
+</section>
+
+<script>
+const music = document.getElementById("birthdayMusic");
+let current = 0;
+let answered = false;
+
+const questions = [
+  {
+    q:"How much do you love me?",
+    options:["A little","A lot","More than words can explain"],
+    replies:[
+      "A LITTLE? Excuse me, try again!",
+      "That's more like it!",
+      "I KNEW IT! You're obsessed!"
+    ]
+  },
+  {
+    q:"Will you always love me like that?",
+    options:["Obviously!","Always and forever"],
+    replies:[
+      "Good answer. No escaping now!",
+      "That's the promise I wanted!"
+    ]
+  },
+  {
+    q:"Am I special to you?",
+    options:["Yes, very special","Obviously, silly!"],
+    replies:[
+      "I hope I'm always special!",
+      "That's what I like to hear!"
+    ]
+  },
+  {
+    q:"Who's cute?",
+    options:["Hamza","Arfa"],
+    replies:[
+      "CORRECT! Finally, someone with good taste!",
+      "Nice try, but Hamza is still waiting for his compliment!"
+    ]
+  }
+];
+
+function showPage(n) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function start() {
+  music.play().then(()=>{
+    document.getElementById("musicBtn").innerText="Music: ON";
+  }).catch(()=>{
+    document.getElementById("musicBtn").innerText="Music: OFF";
+  });
+  showPage(2);
+}
+
+function toggleMusic() {
+  if(music.paused) {
+    music.play();
+    document.getElementById("musicBtn").innerText="Music: ON";
+  } else {
+    music.pause();
+    document.getElementById("musicBtn").innerText="Music: OFF";
+  }
+}
+
+function loadQuestion() {
+  answered=false;
+  let q=questions[current];
+
+  document.getElementById("number").innerText=
+    "QUESTION "+(current+1)+" OF 4";
+
+  document.getElementById("question").innerText=q.q;
+  document.getElementById("response").innerText="";
+  document.getElementById("next").style.display="none";
+
+  let box=document.getElementById("options");
+  box.innerHTML="";
+
+  q.options.forEach((option,index)=>{
+    let btn=document.createElement("button");
+    btn.innerText=option;
+
+    btn.onclick=()=>{
+      if(answered)return;
+      answered=true;
+
+      document.getElementById("response").innerText=q.replies[index];
+
+      box.querySelectorAll("button").forEach(b=>b.disabled=true);
+
+      document.getElementById("next").style.display="inline-block";
+    };
+
+    box.appendChild(btn);
+  });
+}
+
+function nextQuestion() {
+  current++;
+
+  if(current<questions.length) {
+    loadQuestion();
+  } else {
+    showPage(5);
+  }
+}
+
+document.getElementById("p4").addEventListener("transitionend",()=>{});
+
+function openQuiz() {
+  showPage(4);
+  loadQuestion();
+}
+
+// Floating hearts
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerText="♥";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
+},700);
+
+// Start the quiz when entering page 4
+const originalShowPage=showPage;
+showPage=function(n) {
+  originalShowPage(n);
+  if(n===4) loadQuestion();
+};
+
+</script>
+
+</body>
+</html>
